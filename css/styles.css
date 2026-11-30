@@ -1,0 +1,233 @@
+/* ===== Reset básico ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: #f9fafb;
+    color: #111827;
+}
+
+/* ===== Header ===== */
+.header {
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.header h1 {
+    font-size: 20px;
+}
+
+/* ===== Contenedor principal ===== */
+.contenedor {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+/* ===== Lista de historias ===== */
+.lista-historias {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 8px 0 16px;
+}
+
+/* ===== Botón subir ===== */
+.boton-subir {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 2px dashed #9ca3af;
+    background: transparent;
+    color: #6b7280;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.boton-subir:hover {
+    background: #f3f4f6;
+}
+
+.boton-subir .mas {
+    font-size: 24px;
+    font-weight: 300;
+}
+
+.boton-subir .texto {
+    font-size: 10px;
+}
+
+/* ===== Tarjeta de historia ===== */
+.tarjeta-historia {
+    position: relative;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.tarjeta-historia .circulo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(45deg, #fbbf24, #ec4899, #8b5cf6);
+}
+
+.tarjeta-historia .circulo img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ffffff;
+}
+
+.tarjeta-historia .borrar {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #ef4444;
+    color: #ffffff;
+    border: none;
+    font-size: 12px;
+    cursor: pointer;
+    display: none;
+}
+
+.tarjeta-historia:hover .borrar {
+    display: block;
+}
+
+/* ===== Mensaje vacío ===== */
+.mensaje-vacio {
+    color: #6b7280;
+    font-size: 14px;
+    padding: 8px 0;
+}
+
+/* ===== Info ===== */
+.info {
+    margin-top: 32px;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.info h2 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.info ul {
+    list-style: disc;
+    padding-left: 20px;
+    font-size: 14px;
+    color: #4b5563;
+}
+
+.info li {
+    margin-bottom: 4px;
+}
+
+/* ===== Visor a pantalla completa ===== */
+.visor {
+    position: fixed;
+    inset: 0;
+    background: #000000;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.visor.activo {
+    display: flex;
+}
+
+.visor-imagen {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    user-select: none;
+}
+
+.visor .cerrar {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 3;
+}
+
+/* Barra de progreso superior */
+.barra-progreso {
+    position: absolute;
+    top: 10px;
+    left: 16px;
+    right: 16px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+    overflow: hidden;
+    z-index: 3;
+}
+
+.barra-progreso::after {
+    content: '';
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: #ffffff;
+    transition: width 0.1s linear;
+}
+
+/* Zonas para navegar */
+.zona-izquierda,
+.zona-derecha {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 33%;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.zona-izquierda {
+    left: 0;
+}
+
+.zona-derecha {
+    right: 0;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 18px;
+    }
+
+    .contenedor {
+        padding: 12px;
+    }
+}

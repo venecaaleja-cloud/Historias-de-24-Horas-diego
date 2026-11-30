@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Historias 24h </title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>📸 Historias 24h</h1>
+    </header>
+
+    <main class="contenedor">
+
+        <!-- Lista de historias -->
+        <section class="lista-historias" id="listaHistorias">
+            <!-- Botón para subir historia -->
+            <button class="boton-subir" id="botonSubir" title="Subir historia">
+                <span class="mas">+</span>
+                <span class="texto">Subir</span>
+            </button>
+
+            <!-- Aquí se inyectan las historias con JavaScript -->
+        </section>
+
+        <!-- Input oculto para cargar imagen -->
+        <input type="file" id="inputImagen" accept="image/*" hidden />
+
+        <!-- Mensaje cuando no hay historias -->
+        <p class="mensaje-vacio" id="mensajeVacio">
+            No hay historias activas. ¡Sube la primera!
+        </p>
+
+        <!-- Información del proyecto -->
+        <section class="info">
+            <h2>¿Cómo funciona?</h2>
+            <ul>
+                <li>Las historias se guardan en el navegador (localStorage) en Base64.</li>
+                <li>Se eliminan automáticamente después de 24 horas.</li>
+                <li>Las imágenes se redimensionan a máximo 1080×1920 px.</li>
+                <li>Desliza o toca los lados para pasar de historia.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- Visor de historia a pantalla completa -->
+    <div class="visor" id="visor">
+        <div class="barra-progreso" id="barraProgreso"></div>
+
+        <button class="cerrar" id="botonCerrar">✕</button>
+
+        <button class="zona-izquierda" id="zonaIzquierda" aria-label="Anterior"></button>
+        <button class="zona-derecha" id="zonaDerecha" aria-label="Siguiente"></button>
+
+        <img src="" alt="Historia" class="visor-imagen" id="visorImagen" />
+    </div>
+
+    <!-- Scripts: el orden importa -->
+    <script src="js/storage.js"></script>
+    <script src="js/image.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
